@@ -1,5 +1,6 @@
 package net.p3pp3rf1y.sophisticatedstorage.item;
 
+import net.p3pp3rf1y.sophisticatedstorage.util.WoodTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -44,6 +45,6 @@ public class StorageConnectorBlockItem extends SimpleMaterialBlockItem {
 
 		String woodName = registryName.substring(0, registryName.length() - (REGISTRY_NAME_WITHOUT_WOOD_TYPE.length() + 1));
 
-		return WoodType.values().filter(wt -> wt.name().equals(woodName)).findFirst().orElse(WoodType.ACACIA);
+		return WoodTypes.values().filter(wt -> wt.name().equals(woodName)).findFirst().orElse(WoodType.ACACIA);
 	}
 }

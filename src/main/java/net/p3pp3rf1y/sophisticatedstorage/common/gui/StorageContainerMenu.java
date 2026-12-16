@@ -1,5 +1,6 @@
 package net.p3pp3rf1y.sophisticatedstorage.common.gui;
 
+import net.p3pp3rf1y.sophisticatedcore.util.MenuHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
@@ -273,7 +274,7 @@ public class StorageContainerMenu extends StorageContainerMenuBase<IStorageWrapp
 		}
 		getBlockPosition().ifPresent(pos -> {
 			transferOpenersToSettingsMenu();
-			player.openMenu(
+			MenuHelper.openMenu(player, 
 					new SophisticatedMenuProvider((w, p, pl) -> instantiateSettingsContainerMenu(w, pl, pos, true),
 							Component.translatable(StorageTranslationHelper.INSTANCE.translGui("settings.title")), false),
 					buffer -> writeMenuData(buffer, player, storageBlockEntity.getBlockPos()));

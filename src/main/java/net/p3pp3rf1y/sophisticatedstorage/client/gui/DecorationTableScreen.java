@@ -1,6 +1,7 @@
 
 package net.p3pp3rf1y.sophisticatedstorage.client.gui;
 
+import net.p3pp3rf1y.sophisticatedcore.client.gui.LegacyContainerScreen;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -10,7 +11,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.item.TrackingItemStackRenderState;
 import net.minecraft.client.resources.model.cuboid.ItemTransform;
@@ -48,7 +49,7 @@ import java.util.function.Function;
 import java.util.function.IntConsumer;
 import java.util.function.Supplier;
 
-public class DecorationTableScreen extends AbstractContainerScreen<DecorationTableMenu> {
+public class DecorationTableScreen extends LegacyContainerScreen<DecorationTableMenu> {
 	public static final Identifier GUI_BACKGROUND = SophisticatedStorage.getIdentifier("textures/gui/decoration_table.png");
 	public static final Identifier GUI_DECORATION_TABLE_ELEMENTS = SophisticatedStorage.getIdentifier("textures/gui/decoration_table_elements.png");
 	public static final Dimension DECORATION_TABLE_ELEMENTS = new Dimension(128, 64);
@@ -320,7 +321,7 @@ public class DecorationTableScreen extends AbstractContainerScreen<DecorationTab
 	@Override
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		extractTransparentBackground(guiGraphics);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, GUI_BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+		guiGraphics.blit(GuiPipeline.TEXTURED, GUI_BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 
 		renderDyeSlotsOverlays(guiGraphics);
 	}
@@ -431,7 +432,7 @@ public class DecorationTableScreen extends AbstractContainerScreen<DecorationTab
 			ItemStack inheritedItem = getMenu().getInheritedResource(slot.index).toStack();
 			if (!inheritedItem.isEmpty()) {
 				guiGraphics.item(inheritedItem, slot.x, slot.y, slot.x + slot.y * imageWidth);
-				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, GuiHelper.GUI_CONTROLS, slot.x, slot.y, 77, 0, 16, 16, 256, 256);
+				guiGraphics.blit(GuiPipeline.TEXTURED, GuiHelper.GUI_CONTROLS, slot.x, slot.y, 77, 0, 16, 16, 256, 256);
 			}
 		}
 		if (slot == getMenu().getStorageSlot() && slot.getItem().isEmpty()) {
@@ -453,7 +454,7 @@ public class DecorationTableScreen extends AbstractContainerScreen<DecorationTab
 	}
 
 	private static void renderStackOverlay(GuiGraphicsExtractor guiGraphics, int x, int y) {
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, GuiHelper.GUI_CONTROLS, x, y, 77, 0, 16, 16, 256, 256);
+		guiGraphics.blit(GuiPipeline.TEXTURED, GuiHelper.GUI_CONTROLS, x, y, 77, 0, 16, 16, 256, 256);
 	}
 
 	@Override

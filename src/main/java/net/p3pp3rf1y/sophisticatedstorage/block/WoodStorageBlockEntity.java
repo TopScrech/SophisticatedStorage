@@ -1,5 +1,6 @@
 package net.p3pp3rf1y.sophisticatedstorage.block;
 
+import net.p3pp3rf1y.sophisticatedstorage.util.WoodTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -43,7 +44,7 @@ public abstract class WoodStorageBlockEntity extends StorageBlockEntity {
 	@Override
 	public void loadSynchronizedData(ValueInput in) {
 		super.loadSynchronizedData(in);
-		woodType = in.read("woodType", WoodType.CODEC)
+		woodType = in.read("woodType", WoodTypes.CODEC)
 				.orElse(getStorageWrapper().hasMainColor() && getStorageWrapper().hasAccentColor() ? null : WoodType.ACACIA);
 		packed = in.getBooleanOr(PACKED, false);
 	}

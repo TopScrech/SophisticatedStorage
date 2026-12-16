@@ -1,16 +1,8 @@
 package net.p3pp3rf1y.sophisticatedstorage.init;
 
 import net.p3pp3rf1y.sophisticatedcore.compat.CompatInfo;
-import net.p3pp3rf1y.sophisticatedcore.compat.CompatModIds;
 import net.p3pp3rf1y.sophisticatedcore.compat.CompatRegistry;
-import net.p3pp3rf1y.sophisticatedstorage.SophisticatedStorage;
-import net.p3pp3rf1y.sophisticatedstorage.compat.quark.QuarkCompat;
-import net.p3pp3rf1y.sophisticatedstorage.compat.sawmill.SawmillCompat;
 import net.p3pp3rf1y.sophisticatedstorage.compat.sb.SBCompat;
-import net.p3pp3rf1y.sophisticatedstorage.compat.tomsstorage.TomsStorageCompat;
-import net.p3pp3rf1y.sophisticatedstorage.compat.trashslot.TrashSlotCompat;
-import org.apache.maven.artifact.versioning.InvalidVersionSpecificationException;
-import org.apache.maven.artifact.versioning.VersionRange;
 
 public class ModCompat {
 	private static final String SB_MOD_ID = "sophisticatedbackpacks";
@@ -22,16 +14,8 @@ public class ModCompat {
 	}
 
 	public static void register() {
-		CompatRegistry.registerCompat(new CompatInfo(CompatModIds.QUARK, null), () -> modBus -> new QuarkCompat());
+		// 26.4 port: Quark, Sawmill, Trash Slot, Chipped, Tom's Simple Storage, Jade, REI and EMI compat are disabled
+		// (no 26.4 builds of those mods exist). Only Sophisticated Backpacks and JEI integrations remain.
 		CompatRegistry.registerCompat(new CompatInfo(SB_MOD_ID, null), () -> modBus -> new SBCompat());
-		CompatRegistry.registerCompat(new CompatInfo(SAWMILL_MOD_ID, null), () -> modBus -> new SawmillCompat());
-		CompatRegistry.registerCompat(new CompatInfo(CompatModIds.TRASH_SLOT), () -> modBus -> new TrashSlotCompat());
-		// CompatRegistry.registerCompat(new CompatInfo(CompatModIds.CHIPPED, null), () -> modBus -> new ChippedCompat());
-		try {
-			CompatRegistry.registerCompat(new CompatInfo(TOMS_STORAGE, VersionRange.createFromVersionSpec("[2.2.0,)")),
-					() -> modBus -> new TomsStorageCompat());
-		} catch (InvalidVersionSpecificationException e) {
-			SophisticatedStorage.LOGGER.error("Registering Tom's Simple Storage Mod Compat failed.", e);
-		}
 	}
 }

@@ -1,5 +1,8 @@
 package net.p3pp3rf1y.sophisticatedstorage.block;
 
+import net.minecraft.world.level.material.MapColor;
+import net.p3pp3rf1y.sophisticatedcore.util.MenuHelper;
+import net.p3pp3rf1y.sophisticatedcore.util.ColorHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -89,7 +92,7 @@ public class ShulkerBoxBlock extends StorageBlockBase implements IAdditionalDrop
 		};
 		return properties.strength(2.0F, explosionResistance).forceSolidOn().dynamicShape().noOcclusion().isSuffocating(statePredicate)
 				.isViewBlocking((state, blockGetter, pos, nearPlaneBox) -> statePredicate.test(state, blockGetter, pos)).pushReaction(PushReaction.POPPED)
-				.mapColor(DyeColor.PURPLE);
+				.mapColor(MapColor.COLOR_PURPLE);
 	}
 
 	@Override
@@ -134,7 +137,7 @@ public class ShulkerBoxBlock extends StorageBlockBase implements IAdditionalDrop
 		}
 
 		player.awardStat(Stats.CUSTOM.get(Stats.OPEN_SHULKER_BOX));
-		player.openMenu(
+		MenuHelper.openMenu(player, 
 				new SimpleMenuProvider((w, p, pl) -> new StorageContainerMenu(w, pl, pos),
 						WorldHelper.getBlockEntity(level, pos, StorageBlockEntity.class).map(StorageBlockEntity::getMenuDisplayName).orElse(Component.empty())),
 				buffer -> StorageContainerMenu.writeMenuData(buffer, player, pos));
@@ -215,8 +218,8 @@ public class ShulkerBoxBlock extends StorageBlockBase implements IAdditionalDrop
 			}
 			ItemStack storageStack = new ItemStack(this);
 			if (storageStack.getItem() instanceof ITintableBlockItem tintableBlockItem) {
-				tintableBlockItem.setMainColor(storageStack, DyeColor.YELLOW.getTextureDiffuseColor());
-				tintableBlockItem.setAccentColor(storageStack, DyeColor.LIME.getTextureDiffuseColor());
+				tintableBlockItem.setMainColor(storageStack, ColorHelper.getTextureDiffuseColor(DyeColor.YELLOW));
+				tintableBlockItem.setAccentColor(storageStack, ColorHelper.getTextureDiffuseColor(DyeColor.LIME));
 			}
 			itemConsumer.accept(storageStack);
 		}
@@ -225,8 +228,8 @@ public class ShulkerBoxBlock extends StorageBlockBase implements IAdditionalDrop
 	public ItemStack getTintedStack(DyeColor color) {
 		ItemStack storageStack = new ItemStack(this);
 		if (storageStack.getItem() instanceof ITintableBlockItem tintableBlockItem) {
-			tintableBlockItem.setMainColor(storageStack, color.getTextureDiffuseColor());
-			tintableBlockItem.setAccentColor(storageStack, color.getTextureDiffuseColor());
+			tintableBlockItem.setMainColor(storageStack, ColorHelper.getTextureDiffuseColor(color));
+			tintableBlockItem.setAccentColor(storageStack, ColorHelper.getTextureDiffuseColor(color));
 		}
 		return storageStack;
 	}

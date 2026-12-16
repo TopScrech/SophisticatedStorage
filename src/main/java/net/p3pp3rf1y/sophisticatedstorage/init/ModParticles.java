@@ -15,7 +15,7 @@ public class ModParticles {
 
 	private static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, SophisticatedStorage.MOD_ID);
 
-	public static final Supplier<CustomTintTerrainParticleData> TERRAIN_PARTICLE = PARTICLES.register("terrain_particle", CustomTintTerrainParticleData::new);
+	public static final net.neoforged.neoforge.registries.DeferredHolder<ParticleType<?>, CustomTintTerrainParticleData> TERRAIN_PARTICLE = PARTICLES.register("terrain_particle", CustomTintTerrainParticleData::new);
 
 	public static void registerParticles(IEventBus modBus) {
 		PARTICLES.register(modBus);

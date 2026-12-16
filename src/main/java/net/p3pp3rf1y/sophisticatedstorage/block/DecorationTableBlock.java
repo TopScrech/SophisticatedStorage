@@ -1,5 +1,7 @@
 package net.p3pp3rf1y.sophisticatedstorage.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.p3pp3rf1y.sophisticatedcore.util.MenuHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -28,7 +30,7 @@ public class DecorationTableBlock extends BlockBase implements EntityBlock {
 			box(1, 0, 12, 4, 8, 15), box(12, 0, 12, 15, 8, 15));
 
 	public DecorationTableBlock(Properties properties) {
-		super(properties.mapColor(MapColor.WOOD).strength(2.5F, 2.5F).sound(SoundType.WOOD));
+		super(properties.mapColor(MapColor.WOOD).strength(2.5F, 2.5F).sound(BlockSoundSets.WOOD));
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
 	}
 
@@ -49,7 +51,7 @@ public class DecorationTableBlock extends BlockBase implements EntityBlock {
 			return InteractionResult.SUCCESS;
 		}
 
-		player.openMenu(new SimpleMenuProvider((w, p, pl) -> new DecorationTableMenu(w, pl, pos), getName()), pos);
+		MenuHelper.openMenu(player, new SimpleMenuProvider((w, p, pl) -> new DecorationTableMenu(w, pl, pos), getName()), pos);
 
 		return InteractionResult.CONSUME;
 	}

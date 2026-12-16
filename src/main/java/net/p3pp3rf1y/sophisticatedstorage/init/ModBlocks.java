@@ -1,11 +1,17 @@
 package net.p3pp3rf1y.sophisticatedstorage.init;
 
+import net.minecraft.world.level.ItemLike;
+import java.util.List;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.cauldron.CauldronInteractions;
-import net.minecraft.core.dispenser.ShulkerBoxDispenseBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.PlaceBlockDispenseBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -359,12 +365,12 @@ public class ModBlocks {
 			properties -> new BlockItemBase(DECORATION_TABLE.get(), properties.useBlockDescriptionPrefix()));
 
 	@SuppressWarnings("ConstantConditions") // no datafixer type needed
-	public static final Supplier<BlockEntityType<BarrelBlockEntity>> BARREL_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(BARREL_REG_NAME,
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BarrelBlockEntity>> BARREL_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(BARREL_REG_NAME,
 			() -> new BlockEntityType<>(BarrelBlockEntity::new, BARREL.get(), COPPER_BARREL.get(), IRON_BARREL.get(), GOLD_BARREL.get(), DIAMOND_BARREL.get(),
 					NETHERITE_BARREL.get()));
 
 	@SuppressWarnings("ConstantConditions") // no datafixer type needed
-	public static final Supplier<BlockEntityType<LimitedBarrelBlockEntity>> LIMITED_BARREL_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LimitedBarrelBlockEntity>> LIMITED_BARREL_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(
 			LIMITED_BARREL_REG_NAME,
 			() -> new BlockEntityType<>(LimitedBarrelBlockEntity::new, LIMITED_BARREL_1.get(), LIMITED_COPPER_BARREL_1.get(), LIMITED_IRON_BARREL_1.get(),
 					LIMITED_GOLD_BARREL_1.get(), LIMITED_DIAMOND_BARREL_1.get(), LIMITED_NETHERITE_BARREL_1.get(), LIMITED_BARREL_2.get(),
@@ -375,62 +381,62 @@ public class ModBlocks {
 					LIMITED_NETHERITE_BARREL_4.get()));
 
 	@SuppressWarnings("ConstantConditions") // no datafixer type needed
-	public static final Supplier<BlockEntityType<ChestBlockEntity>> CHEST_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(CHEST_REG_NAME,
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ChestBlockEntity>> CHEST_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(CHEST_REG_NAME,
 			() -> new BlockEntityType<>(ChestBlockEntity::new, CHEST.get(), COPPER_CHEST.get(), IRON_CHEST.get(), GOLD_CHEST.get(), DIAMOND_CHEST.get(),
 					NETHERITE_CHEST.get()));
 
 	@SuppressWarnings("ConstantConditions") // no datafixer type needed
-	public static final Supplier<BlockEntityType<ShulkerBoxBlockEntity>> SHULKER_BOX_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(SHULKER_BOX_REG_NAME,
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShulkerBoxBlockEntity>> SHULKER_BOX_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(SHULKER_BOX_REG_NAME,
 			() -> new BlockEntityType<>(ShulkerBoxBlockEntity::new, SHULKER_BOX.get(), COPPER_SHULKER_BOX.get(), IRON_SHULKER_BOX.get(), GOLD_SHULKER_BOX.get(),
 					DIAMOND_SHULKER_BOX.get(), NETHERITE_SHULKER_BOX.get()));
 	@SuppressWarnings("ConstantConditions") // no datafixer type needed
-	public static final Supplier<BlockEntityType<TankBlockEntity>> TANK_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register("tank",
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TankBlockEntity>> TANK_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register("tank",
 			() -> new BlockEntityType<>(TankBlockEntity::new, TANK.get(), COPPER_TANK.get(), IRON_TANK.get(), GOLD_TANK.get(), DIAMOND_TANK.get(),
 					NETHERITE_TANK.get()));
 
 	@SuppressWarnings("ConstantConditions") // no datafixer type needed
-	public static final Supplier<BlockEntityType<ControllerBlockEntity>> CONTROLLER_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(CONTROLLER_REG_NAME,
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ControllerBlockEntity>> CONTROLLER_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(CONTROLLER_REG_NAME,
 			() -> new BlockEntityType<>(ControllerBlockEntity::new, CONTROLLER.get()));
 
 	@SuppressWarnings("ConstantConditions") // no datafixer type needed
-	public static final Supplier<BlockEntityType<StorageLinkBlockEntity>> STORAGE_LINK_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(STORAGE_LINK_REG_NAME,
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageLinkBlockEntity>> STORAGE_LINK_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(STORAGE_LINK_REG_NAME,
 			() -> new BlockEntityType<>(StorageLinkBlockEntity::new, STORAGE_LINK.get()));
 
 	@SuppressWarnings("ConstantConditions") // no datafixer type needed
-	public static final Supplier<BlockEntityType<StorageIOBlockEntity>> STORAGE_IO_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(STORAGE_IO_REG_NAME,
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageIOBlockEntity>> STORAGE_IO_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(STORAGE_IO_REG_NAME,
 			() -> new BlockEntityType<>(StorageIOBlockEntity::new, STORAGE_IO.get()));
 
 	@SuppressWarnings("ConstantConditions") // no datafixer type needed
-	public static final Supplier<BlockEntityType<StorageInputBlockEntity>> STORAGE_INPUT_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(STORAGE_INPUT_REG_NAME,
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageInputBlockEntity>> STORAGE_INPUT_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES.register(STORAGE_INPUT_REG_NAME,
 			() -> new BlockEntityType<>(StorageInputBlockEntity::new, STORAGE_INPUT.get()));
 
 	@SuppressWarnings("ConstantConditions") // no datafixer type needed
-	public static final Supplier<BlockEntityType<StorageOutputBlockEntity>> STORAGE_OUTPUT_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageOutputBlockEntity>> STORAGE_OUTPUT_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES
 			.register(STORAGE_OUTPUT_REG_NAME, () -> new BlockEntityType<>(StorageOutputBlockEntity::new, STORAGE_OUTPUT.get()));
 
 	@SuppressWarnings("ConstantConditions") // no datafixer type needed
-	public static final Supplier<BlockEntityType<StorageConnectorBlockEntity>> STORAGE_CONNECTOR_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageConnectorBlockEntity>> STORAGE_CONNECTOR_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES
 			.register("storage_connector", () -> new BlockEntityType<>(StorageConnectorBlockEntity::new,
 					STORAGE_CONNECTOR_BLOCKS.values().stream().map(Supplier::get).toArray(StorageConnectorBlock[]::new)));
 
-	public static final Supplier<BlockEntityType<DecorationTableBlockEntity>> DECORATION_TABLE_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DecorationTableBlockEntity>> DECORATION_TABLE_BLOCK_ENTITY_TYPE = BLOCK_ENTITY_TYPES
 			.register("decoration_table", () -> new BlockEntityType<>(DecorationTableBlockEntity::new, DECORATION_TABLE.get()));
 
-	public static final Supplier<MenuType<StorageContainerMenu>> STORAGE_CONTAINER_TYPE = MENU_TYPES.register("storage",
+	public static final DeferredHolder<MenuType<?>, MenuType<StorageContainerMenu>> STORAGE_CONTAINER_TYPE = MENU_TYPES.register("storage",
 			() -> IMenuTypeExtension.create(StorageContainerMenu::fromBuffer));
-	public static final Supplier<MenuType<TankContainerMenu>> TANK_CONTAINER_TYPE = MENU_TYPES.register("tank",
+	public static final DeferredHolder<MenuType<?>, MenuType<TankContainerMenu>> TANK_CONTAINER_TYPE = MENU_TYPES.register("tank",
 			() -> IMenuTypeExtension.create(TankContainerMenu::fromBuffer));
 
-	public static final Supplier<MenuType<LimitedBarrelContainerMenu>> LIMITED_BARREL_CONTAINER_TYPE = MENU_TYPES.register(LIMITED_BARREL_NAME,
+	public static final DeferredHolder<MenuType<?>, MenuType<LimitedBarrelContainerMenu>> LIMITED_BARREL_CONTAINER_TYPE = MENU_TYPES.register(LIMITED_BARREL_NAME,
 			() -> IMenuTypeExtension.create(LimitedBarrelContainerMenu::fromBuffer));
 
-	public static final Supplier<MenuType<StorageSettingsContainerMenu>> SETTINGS_CONTAINER_TYPE = MENU_TYPES.register("settings",
+	public static final DeferredHolder<MenuType<?>, MenuType<StorageSettingsContainerMenu>> SETTINGS_CONTAINER_TYPE = MENU_TYPES.register("settings",
 			() -> IMenuTypeExtension.create(StorageSettingsContainerMenu::fromBuffer));
 
-	public static final Supplier<MenuType<LimitedBarrelSettingsContainerMenu>> LIMITED_BARREL_SETTINGS_CONTAINER_TYPE = MENU_TYPES
+	public static final DeferredHolder<MenuType<?>, MenuType<LimitedBarrelSettingsContainerMenu>> LIMITED_BARREL_SETTINGS_CONTAINER_TYPE = MENU_TYPES
 			.register("limited_barrel_settings", () -> IMenuTypeExtension.create(LimitedBarrelSettingsContainerMenu::fromBuffer));
 
-	public static final Supplier<MenuType<DecorationTableMenu>> DECORATION_TABLE_CONTAINER_TYPE = MENU_TYPES.register("decoration_table",
+	public static final DeferredHolder<MenuType<?>, MenuType<DecorationTableMenu>> DECORATION_TABLE_CONTAINER_TYPE = MENU_TYPES.register("decoration_table",
 			() -> IMenuTypeExtension.create(DecorationTableMenu::fromBuffer));
 
 	private static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER,
@@ -466,6 +472,7 @@ public class ModBlocks {
 		BLOCKS.register(modBus);
 		ITEMS.register(modBus);
 		BLOCK_ENTITY_TYPES.register(modBus);
+		modBus.addListener(ModBlocks::registerDispenseBehavior);
 		MENU_TYPES.register(modBus);
 		RECIPE_SERIALIZERS.register(modBus);
 		INGREDIENT_TYPES.register(modBus);
@@ -500,14 +507,12 @@ public class ModBlocks {
 		event.registerBlockEntity(Capabilities.Item.BLOCK, STORAGE_OUTPUT_BLOCK_ENTITY_TYPE.get(), StorageOutputBlockEntity::getExternalItemResourceHandler);
 	}
 
-	public static void registerDispenseBehavior() {
-		ShulkerBoxDispenseBehavior behavior = new ShulkerBoxDispenseBehavior();
-		DispenserBlock.registerBehavior(SHULKER_BOX_ITEM.get(), behavior);
-		DispenserBlock.registerBehavior(COPPER_SHULKER_BOX_ITEM.get(), behavior);
-		DispenserBlock.registerBehavior(IRON_SHULKER_BOX_ITEM.get(), behavior);
-		DispenserBlock.registerBehavior(GOLD_SHULKER_BOX_ITEM.get(), behavior);
-		DispenserBlock.registerBehavior(DIAMOND_SHULKER_BOX_ITEM.get(), behavior);
-		DispenserBlock.registerBehavior(NETHERITE_SHULKER_BOX_ITEM.get(), behavior);
+	private static void registerDispenseBehavior(ModifyDefaultComponentsEvent event) {
+		Holder<List<DispenseBehavior>> behavior = Holder.direct(List.<DispenseBehavior>of(PlaceBlockDispenseBehavior.INSTANCE));
+		for (ItemLike item : List.<ItemLike>of(SHULKER_BOX_ITEM.get(), COPPER_SHULKER_BOX_ITEM.get(), IRON_SHULKER_BOX_ITEM.get(), GOLD_SHULKER_BOX_ITEM.get(),
+				DIAMOND_SHULKER_BOX_ITEM.get(), NETHERITE_SHULKER_BOX_ITEM.get())) {
+			event.modify(item, (components, context, i) -> components.set(DataComponents.DISPENSE_BEHAVIOR, behavior));
+		}
 	}
 
 	public static void registerCauldronInteractions() {

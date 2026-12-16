@@ -1,5 +1,14 @@
 package net.p3pp3rf1y.sophisticatedstorage.client;
 
+import net.neoforged.neoforge.client.model.UnbakedModelLoader;
+import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
+import net.minecraft.client.renderer.special.SpecialModelRenderer;
+import net.minecraft.client.renderer.item.ItemModel;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.render.pip.OversizedItemRenderer;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -65,20 +74,20 @@ public class ClientEventHandler {
 	public static final ModelLayerLocation CHEST_LOCK_RIGHT_LAYER = new ModelLayerLocation(CHEST_RIGHT_RL, "lock");
 
 	public static void registerHandlers(IEventBus modBus) {
-		modBus.addListener(ClientEventHandler::onRegisterModelLoaders);
+		UNBAKED_MODEL_LOADERS.register(modBus);
+		BLOCK_STATE_MODEL_TYPES.register(modBus);
+		ITEM_MODEL_TYPES.register(modBus);
+		SPECIAL_MODEL_RENDERER_TYPES.register(modBus);
+		BLOCK_ENTITY_RENDERERS.register(modBus);
 		modBus.addListener(ClientEventHandler::registerLayer);
 		modBus.addListener(ClientEventHandler::registerTooltipComponent);
 		modBus.addListener(ClientEventHandler::registerOverlay);
-		modBus.addListener(ClientEventHandler::registerEntityRenderers);
-		modBus.addListener(ModParticles::registerProviders);
-		modBus.addListener(StorageTintSources::register);
+		ModParticles.registerProviders(modBus);
+		StorageTintSources.register(modBus);
 		modBus.addListener(ModBlockColors::registerBlockColorHandlers);
 		modBus.addListener(ClientEventHandler::registerStorageLayerLoader);
 		modBus.addListener(ClientEventHandler::onRegisterReloadListeners);
 		modBus.addListener(ClientEventHandler::registerStorageClientExtensions);
-		modBus.addListener(ClientEventHandler::registerBarrelItemModel);
-		modBus.addListener(ClientEventHandler::registerSpecialModelRenderers);
-		modBus.addListener(ClientEventHandler::registerBlockStateModels);
 		modBus.addListener(ClientEventHandler::registerRenderPipelines);
 		modBus.addListener(ClientEventHandler::registerPictureInPictuterRenderers);
 		IEventBus eventBus = NeoForge.EVENT_BUS;
@@ -104,17 +113,42 @@ public class ClientEventHandler {
 		// no custom pipeline needed for temporary lines fallback
 	}
 
-	private static void registerBlockStateModels(RegisterBlockStateModels event) {
-		event.registerModel(BarrelUnbakedModelBase.UnbakedBlockStateModel.ID, BarrelUnbakedModelBase.UnbakedBlockStateModel.CODEC);
-		event.registerModel(ChestBlockStateModel.Unbaked.ID, ChestBlockStateModel.Unbaked.CODEC);
-		event.registerModel(ShulkerBoxBlockStateModel.Unbaked.ID, ShulkerBoxBlockStateModel.Unbaked.CODEC);
-		event.registerModel(SimpleMaterialModel.UnbakedBlockStateModel.ID, SimpleMaterialModel.UnbakedBlockStateModel.CODEC);
-	}
+	private static final DeferredRegister<MapCodec<? extends CustomUnbakedBlockStateModel>> BLOCK_STATE_MODEL_TYPES = DeferredRegister.create(NeoForgeClientRegistries.Keys.BLOCK_STATE_MODEL_TYPE, SophisticatedStorage.MOD_ID);
+	private static final DeferredRegister<UnbakedModelLoader<?>> UNBAKED_MODEL_LOADERS = DeferredRegister.create(NeoForgeClientRegistries.Keys.UNBAKED_MODEL_LOADER, SophisticatedStorage.MOD_ID);
+	private static final DeferredRegister<MapCodec<? extends ItemModel.Unbaked>> ITEM_MODEL_TYPES = DeferredRegister.create(ClientRegistries.ITEM_MODEL_TYPE, SophisticatedStorage.MOD_ID);
+	private static final DeferredRegister<MapCodec<? extends SpecialModelRenderer.Unbaked<?>>> SPECIAL_MODEL_RENDERER_TYPES = DeferredRegister.create(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, SophisticatedStorage.MOD_ID);
+	private static final DependentDeferredRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERERS = DependentDeferredRegister.createBlockEntityRenderers(SophisticatedStorage.MOD_ID);
 
-	private static void registerSpecialModelRenderers(RegisterSpecialModelRendererEvent event) {
-		event.register(SophisticatedStorage.getIdentifier("tank"), TankItemRenderer.Unbaked.MAP_CODEC);
-		event.register(ModBlocks.CHEST_ITEM.getId(), ChestItemRenderer.Unbaked.MAP_CODEC);
-		event.register(ModBlocks.SHULKER_BOX_ITEM.getId(), ShulkerBoxItemRenderer.Unbaked.MAP_CODEC);
+	static {
+		BLOCK_STATE_MODEL_TYPES.register(BarrelUnbakedModelBase.UnbakedBlockStateModel.ID.getPath(), () -> BarrelUnbakedModelBase.UnbakedBlockStateModel.CODEC);
+		BLOCK_STATE_MODEL_TYPES.register(ChestBlockStateModel.Unbaked.ID.getPath(), () -> ChestBlockStateModel.Unbaked.CODEC);
+		BLOCK_STATE_MODEL_TYPES.register(ShulkerBoxBlockStateModel.Unbaked.ID.getPath(), () -> ShulkerBoxBlockStateModel.Unbaked.CODEC);
+		BLOCK_STATE_MODEL_TYPES.register(SimpleMaterialModel.UnbakedBlockStateModel.ID.getPath(), () -> SimpleMaterialModel.UnbakedBlockStateModel.CODEC);
+
+		SPECIAL_MODEL_RENDERER_TYPES.register("tank", () -> TankItemRenderer.Unbaked.MAP_CODEC);
+		SPECIAL_MODEL_RENDERER_TYPES.register(ModBlocks.CHEST_ITEM.getId().getPath(), () -> ChestItemRenderer.Unbaked.MAP_CODEC);
+		SPECIAL_MODEL_RENDERER_TYPES.register(ModBlocks.SHULKER_BOX_ITEM.getId().getPath(), () -> ShulkerBoxItemRenderer.Unbaked.MAP_CODEC);
+
+		UNBAKED_MODEL_LOADERS.register("barrel", () -> BarrelUnbakedModel.Loader.INSTANCE);
+		UNBAKED_MODEL_LOADERS.register("limited_barrel", () -> LimitedBarrelUnbakedModel.Loader.INSTANCE);
+		UNBAKED_MODEL_LOADERS.register("simple_composite", () -> SimpleCompositeUnbakedModel.Loader.INSTANCE);
+		UNBAKED_MODEL_LOADERS.register("simple_material", () -> SimpleMaterialModel.Loader.INSTANCE);
+
+		ITEM_MODEL_TYPES.register("barrel", () -> BarrelItemModel.Unbaked.MAP_CODEC);
+		ITEM_MODEL_TYPES.register("simple_material", () -> SimpleMaterialModel.SimpleMaterialItemModel.Unbaked.MAP_CODEC);
+
+		BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlocks.TANK_BLOCK_ENTITY_TYPE, TankRenderer::new);
+		BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlocks.BARREL_BLOCK_ENTITY_TYPE, BarrelRenderer::new);
+		BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlocks.LIMITED_BARREL_BLOCK_ENTITY_TYPE, LimitedBarrelRenderer::new);
+		BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlocks.CHEST_BLOCK_ENTITY_TYPE, ChestRenderer::new);
+		BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlocks.SHULKER_BOX_BLOCK_ENTITY_TYPE, ShulkerBoxRenderer::new);
+		BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlocks.CONTROLLER_BLOCK_ENTITY_TYPE, context -> new ControllerRenderer());
+		BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlocks.STORAGE_LINK_BLOCK_ENTITY_TYPE, context -> new SimpleMaterialOverlayRenderer<>());
+		BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlocks.STORAGE_IO_BLOCK_ENTITY_TYPE, context -> new SimpleMaterialOverlayRenderer<>());
+		BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlocks.STORAGE_INPUT_BLOCK_ENTITY_TYPE, context -> new SimpleMaterialOverlayRenderer<>());
+		BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlocks.STORAGE_OUTPUT_BLOCK_ENTITY_TYPE, context -> new SimpleMaterialOverlayRenderer<>());
+		BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlocks.STORAGE_CONNECTOR_BLOCK_ENTITY_TYPE, context -> new SimpleMaterialOverlayRenderer<>());
+		BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlocks.DECORATION_TABLE_BLOCK_ENTITY_TYPE, DecorationTableRenderer::new);
 	}
 
 	private static void onPlayerLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
@@ -212,13 +246,6 @@ public class ClientEventHandler {
 		event.addListener(SophisticatedStorage.getIdentifier("chest_texture_manager"), StorageTextureManager.INSTANCE);
 	}
 
-	private static void onRegisterModelLoaders(ModelEvent.RegisterLoaders event) {
-		event.register(Identifier.fromNamespaceAndPath(SophisticatedStorage.MOD_ID, "barrel"), BarrelUnbakedModel.Loader.INSTANCE);
-		event.register(Identifier.fromNamespaceAndPath(SophisticatedStorage.MOD_ID, "limited_barrel"), LimitedBarrelUnbakedModel.Loader.INSTANCE);
-		event.register(Identifier.fromNamespaceAndPath(SophisticatedStorage.MOD_ID, "simple_composite"), SimpleCompositeUnbakedModel.Loader.INSTANCE);
-		event.register(Identifier.fromNamespaceAndPath(SophisticatedStorage.MOD_ID, "simple_material"), SimpleMaterialModel.Loader.INSTANCE);
-	}
-
 	private static void onRegisterReloadListeners(AddClientReloadListenersEvent event) {
 		event.addListener(SophisticatedStorage.getIdentifier("barrel_cache_invalidation"),
 				(ResourceManagerReloadListener) ClientEventHandler::invalidateBarrelCache);
@@ -251,21 +278,6 @@ public class ClientEventHandler {
 				PaintbrushOverlay.HUD_PAINTBRUSH_INFO);
 	}
 
-	private static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-		event.registerBlockEntityRenderer(ModBlocks.TANK_BLOCK_ENTITY_TYPE.get(), TankRenderer::new);
-		event.registerBlockEntityRenderer(ModBlocks.BARREL_BLOCK_ENTITY_TYPE.get(), BarrelRenderer::new);
-		event.registerBlockEntityRenderer(ModBlocks.LIMITED_BARREL_BLOCK_ENTITY_TYPE.get(), LimitedBarrelRenderer::new);
-		event.registerBlockEntityRenderer(ModBlocks.CHEST_BLOCK_ENTITY_TYPE.get(), ChestRenderer::new);
-		event.registerBlockEntityRenderer(ModBlocks.SHULKER_BOX_BLOCK_ENTITY_TYPE.get(), ShulkerBoxRenderer::new);
-		event.registerBlockEntityRenderer(ModBlocks.CONTROLLER_BLOCK_ENTITY_TYPE.get(), context -> new ControllerRenderer());
-		event.registerBlockEntityRenderer(ModBlocks.STORAGE_LINK_BLOCK_ENTITY_TYPE.get(), context -> new SimpleMaterialOverlayRenderer<>());
-		event.registerBlockEntityRenderer(ModBlocks.STORAGE_IO_BLOCK_ENTITY_TYPE.get(), context -> new SimpleMaterialOverlayRenderer<>());
-		event.registerBlockEntityRenderer(ModBlocks.STORAGE_INPUT_BLOCK_ENTITY_TYPE.get(), context -> new SimpleMaterialOverlayRenderer<>());
-		event.registerBlockEntityRenderer(ModBlocks.STORAGE_OUTPUT_BLOCK_ENTITY_TYPE.get(), context -> new SimpleMaterialOverlayRenderer<>());
-		event.registerBlockEntityRenderer(ModBlocks.STORAGE_CONNECTOR_BLOCK_ENTITY_TYPE.get(), context -> new SimpleMaterialOverlayRenderer<>());
-		event.registerBlockEntityRenderer(ModBlocks.DECORATION_TABLE_BLOCK_ENTITY_TYPE.get(), DecorationTableRenderer::new);
-	}
-
 	private static void registerStorageClientExtensions(RegisterClientExtensionsEvent event) {
 		registerBarrelClientExtensions(event, ModBlocks.BARREL.get(), ModBlocks.COPPER_BARREL.get(), ModBlocks.IRON_BARREL.get(), ModBlocks.GOLD_BARREL.get(),
 				ModBlocks.DIAMOND_BARREL.get(), ModBlocks.NETHERITE_BARREL.get(), ModBlocks.LIMITED_BARREL_1.get(), ModBlocks.LIMITED_COPPER_BARREL_1.get(),
@@ -285,8 +297,4 @@ public class ClientEventHandler {
 		}
 	}
 
-	private static void registerBarrelItemModel(RegisterItemModelsEvent event) {
-		event.register(SophisticatedStorage.getIdentifier("barrel"), BarrelItemModel.Unbaked.MAP_CODEC);
-		event.register(SophisticatedStorage.getIdentifier("simple_material"), SimpleMaterialModel.SimpleMaterialItemModel.Unbaked.MAP_CODEC);
-	}
 }

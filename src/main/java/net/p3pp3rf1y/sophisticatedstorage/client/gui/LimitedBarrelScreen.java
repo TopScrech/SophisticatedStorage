@@ -3,7 +3,7 @@ package net.p3pp3rf1y.sophisticatedstorage.client.gui;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -145,7 +145,7 @@ public class LimitedBarrelScreen extends StorageScreen {
 		int barHeight = (int) (barTexture.getHeight() * percentage);
 		int yOffset = barTexture.getHeight() - barHeight;
 
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, barTexture.getTextureName(), x, y + yOffset, barTexture.getU(), barTexture.getV() + yOffset,
+		guiGraphics.blit(GuiPipeline.TEXTURED, barTexture.getTextureName(), x, y + yOffset, barTexture.getU(), barTexture.getV() + yOffset,
 				barTexture.getWidth(), barHeight, barTexture.getTextureWidth(), barTexture.getTextureHeight());
 
 		String text = (int) (percentage * 100) + "%";

@@ -1,5 +1,6 @@
 package net.p3pp3rf1y.sophisticatedstorage.item;
 
+import net.p3pp3rf1y.sophisticatedcore.util.ColorHelper;
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -271,7 +272,7 @@ public class StorageTierUpgradeItem extends ItemBase {
 
 		private VanillaTierUpgradeDefinition(Class<B> blockEntityClass, Predicate<B> isUpgradingBlocked, StorageBlockBase newBlock, @Nullable WoodType woodType,
 				DyeColor color, Property<?>... propertiesToCopy) {
-			this(blockEntityClass, isUpgradingBlocked, newBlock, woodType, color.getTextureDiffuseColor(), propertiesToCopy);
+			this(blockEntityClass, isUpgradingBlocked, newBlock, woodType, ColorHelper.getTextureDiffuseColor(color), propertiesToCopy);
 		}
 
 		private VanillaTierUpgradeDefinition(Class<B> blockEntityClass, Predicate<B> isUpgradingBlocked, StorageBlockBase newBlock, @Nullable WoodType woodType,

@@ -1,5 +1,6 @@
 package net.p3pp3rf1y.sophisticatedstorage.block;
 
+import net.p3pp3rf1y.sophisticatedcore.util.ColorHelper;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -166,7 +167,7 @@ public class LimitedBarrelBlockEntity extends BarrelBlockEntity implements ICoun
 	}
 
 	public int getSlotColor(int slot) {
-		return slotColors.getOrDefault(slot, DyeColor.WHITE).getTextColor();
+		return ColorHelper.getTextColor(slotColors.getOrDefault(slot, DyeColor.WHITE));
 	}
 
 	public boolean depositItem(Player player, InteractionHand hand, ItemStack stackInHand, int slot) {

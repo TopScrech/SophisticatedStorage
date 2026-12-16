@@ -4,7 +4,6 @@ import net.minecraft.world.item.crafting.BlastingRecipe;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.item.crafting.SmokingRecipe;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.StorageScreenBase;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.UpgradeGuiManager;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.utils.Position;
@@ -48,10 +47,10 @@ public class ModItemsClient {
 	}
 
 	public static void init(IEventBus modBus) {
-		modBus.addListener(ModItemsClient::onMenuScreenRegister);
+		modBus.addListener(ModItemsClient::onClientSetup);
 	}
 
-	private static void onMenuScreenRegister(RegisterMenuScreensEvent event) {
+	private static void onClientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
 		UpgradeGuiManager.registerTab(ModItems.FEEDING_TYPE, (FeedingUpgradeContainer uc, Position p, StorageScreenBase<?> s) -> new FeedingUpgradeTab.Basic(uc,
 				p, s, Config.SERVER.feedingUpgrade.slotsInRow.get()));
 		UpgradeGuiManager.registerTab(ModItems.ADVANCED_FEEDING_TYPE, (FeedingUpgradeContainer uc, Position p,

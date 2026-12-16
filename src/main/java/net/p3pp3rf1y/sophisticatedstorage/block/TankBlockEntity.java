@@ -448,7 +448,7 @@ public class TankBlockEntity extends StorageBlockEntity implements INativeContro
 		}
 		TankStorageWrapper storage = getStorageWrapper();
 		FluidStack fluid = storage.getTankFluidHandler().getFluidInTank(0);
-		int emission = packed || fluid.isEmpty() ? 0 : fluid.getFluidType().getLightLevel(fluid);
+		int emission = packed || fluid.isEmpty() ? 0 : fluid.getFluid().getLightEmission();
 		int capacity = storage.getCapacity();
 		boolean changed = false;
 		for (int index = 0; index < height; index++) {
@@ -456,7 +456,7 @@ public class TankBlockEntity extends StorageBlockEntity implements INativeContro
 			AuxiliaryLightManager lights = level.getAuxLightManager(pos);
 			if (lights != null) {
 				boolean occupied = emission > 0 && TankFluidPartition
-						.split(height, index, capacity, Math.min(capacity, fluid.getAmount()), fluid.getFluidType().isLighterThanAir()).dropped() > 0;
+						.split(height, index, capacity, Math.min(capacity, fluid.getAmount()), false /* 26.4: fluids have no density anymore */).dropped() > 0;
 				int value = occupied ? emission : 0;
 				if (lights.getLightAt(pos) != value) {
 					lights.setLightAt(pos, value);
@@ -481,7 +481,7 @@ public class TankBlockEntity extends StorageBlockEntity implements INativeContro
 		TankStorageWrapper wrapper = getLocalWrapper();
 		FluidStack fluid = wrapper.getTankFluidHandler().getFluidInTank(0);
 		return TankSplitPlan.create(getTier(), height, brokenPos.getY() - worldPosition.getY(), wrapper.getCapacity(), fluid.getAmount(),
-				!fluid.isEmpty() && fluid.getFluidType().isLighterThanAir(), getUpgradeStacks(wrapper));
+				!fluid.isEmpty() && false /* 26.4: fluids have no density anymore */, getUpgradeStacks(wrapper));
 	}
 	@Override
 	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
@@ -752,7 +752,7 @@ public class TankBlockEntity extends StorageBlockEntity implements INativeContro
 		updateFluidLighting();
 	}
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
 		CompoundTag tag = super.getUpdateTag(registries);
 		if (!isPrimary()) {
 			return tag;

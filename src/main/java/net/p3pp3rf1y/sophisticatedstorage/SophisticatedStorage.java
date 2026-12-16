@@ -59,7 +59,6 @@ public class SophisticatedStorage {
 		LinkedStorageHostFactories.register(TankLinkedStorageHostWrapper.FACTORY_ID, TankLinkedStorageHostWrapper::create);
 		LinkedStorageEndpointAdapters.register(new StorageItemLinkedStorageEndpointAdapter());
 		LinkedStorageEndpointAdapters.register(new TankItemLinkedStorageEndpointAdapter());
-		event.enqueueWork(ModBlocks::registerDispenseBehavior);
 		event.enqueueWork(ModBlocks::registerCauldronInteractions);
 	}
 

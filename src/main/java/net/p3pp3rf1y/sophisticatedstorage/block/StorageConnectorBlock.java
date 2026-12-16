@@ -11,7 +11,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -30,7 +31,7 @@ public class StorageConnectorBlock extends BlockBase implements EntityBlock {
 			+ TranslationHelper.TOOLTIP_SUFFIX;
 
 	public StorageConnectorBlock(Properties properties) {
-		super(properties.mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD));
+		super(properties.mapColor(MapColor.WOOD).strength(2.5F).sound(BlockSoundSets.WOOD));
 		registerDefaultState(stateDefinition.any().setValue(SimpleMaterialBlockData.OPAQUE, true));
 	}
 

@@ -38,6 +38,10 @@ public class CopyStorageDataFunction implements LootItemFunction {
 	}
 
 	@Override
+	public void validate(net.minecraft.world.level.storage.loot.ValidationContext context) {
+	}
+
+	@Override
 	public MapCodec<? extends LootItemFunction> codec() {
 		return ModItems.COPY_STORAGE_DATA.get();
 	}

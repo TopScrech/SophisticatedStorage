@@ -8,7 +8,9 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import net.p3pp3rf1y.sophisticatedstorage.SophisticatedStorage;
 import net.p3pp3rf1y.sophisticatedstorage.client.GenericWoodStorageTintCache;
 import net.p3pp3rf1y.sophisticatedstorage.item.StorageBlockItem;
@@ -17,9 +19,12 @@ import net.p3pp3rf1y.sophisticatedstorage.util.GenericWoodStorageHelper;
 import org.jspecify.annotations.Nullable;
 
 public class StorageTintSources {
-	public static void register(RegisterColorHandlersEvent.ItemTintSources event) {
-		event.register(SophisticatedStorage.getIdentifier("main"), Main.MAP_CODEC);
-		event.register(SophisticatedStorage.getIdentifier("accent"), Accent.MAP_CODEC);
+	private static final DeferredRegister<MapCodec<? extends ItemTintSource>> TINT_SOURCES = DeferredRegister.create(ClientRegistries.ITEM_TINT_SOURCE_TYPE, SophisticatedStorage.MOD_ID);
+
+	public static void register(IEventBus modBus) {
+		TINT_SOURCES.register("main", () -> Main.MAP_CODEC);
+		TINT_SOURCES.register("accent", () -> Accent.MAP_CODEC);
+		TINT_SOURCES.register(modBus);
 	}
 
 	public record Main(int defaultColor) implements ItemTintSource {

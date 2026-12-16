@@ -1,5 +1,6 @@
 package net.p3pp3rf1y.sophisticatedstorage.block;
 
+import net.p3pp3rf1y.sophisticatedcore.util.ColorHelper;
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -159,15 +160,15 @@ public abstract class WoodStorageBlockBase extends StorageBlockBase implements I
 			for (DyeColor color : DyeColor.values()) {
 				ItemStack storageStack = new ItemStack(this);
 				if (storageStack.getItem() instanceof ITintableBlockItem tintableBlockItem) {
-					tintableBlockItem.setMainColor(storageStack, color.getTextureDiffuseColor());
-					tintableBlockItem.setAccentColor(storageStack, color.getTextureDiffuseColor());
+					tintableBlockItem.setMainColor(storageStack, ColorHelper.getTextureDiffuseColor(color));
+					tintableBlockItem.setAccentColor(storageStack, ColorHelper.getTextureDiffuseColor(color));
 				}
 				itemConsumer.accept(storageStack);
 			}
 			ItemStack storageStack = new ItemStack(this);
 			if (storageStack.getItem() instanceof ITintableBlockItem tintableBlockItem) {
-				tintableBlockItem.setMainColor(storageStack, DyeColor.YELLOW.getTextureDiffuseColor());
-				tintableBlockItem.setAccentColor(storageStack, DyeColor.LIME.getTextureDiffuseColor());
+				tintableBlockItem.setMainColor(storageStack, ColorHelper.getTextureDiffuseColor(DyeColor.YELLOW));
+				tintableBlockItem.setAccentColor(storageStack, ColorHelper.getTextureDiffuseColor(DyeColor.LIME));
 			}
 			itemConsumer.accept(storageStack);
 		}

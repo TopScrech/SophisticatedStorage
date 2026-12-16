@@ -1,5 +1,6 @@
 package net.p3pp3rf1y.sophisticatedstorage.block;
 
+import net.p3pp3rf1y.sophisticatedcore.util.MenuHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -18,7 +19,8 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -57,7 +59,7 @@ public class TankBlock extends StorageBlockBase {
 	private static final VoxelShape SINGLE_SHAPE = Shapes.or(BOTTOM_SHAPE, TOP_SHAPE);
 	private final TankTier tier;
 	public TankBlock(TankTier tier, Properties properties) {
-		super(properties.mapColor(MapColor.METAL).strength(2.5F).sound(SoundType.STONE).noOcclusion(), () -> 0, tier::upgradeSlots);
+		super(properties.mapColor(MapColor.METAL).strength(2.5F).sound(BlockSoundSets.STONE).noOcclusion(), () -> 0, tier::upgradeSlots);
 		this.tier = tier;
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(FORM, TankForm.SINGLE).setValue(SHOW_TIER, true)
 				.setValue(PACKED, false).setValue(TICKING, false));
@@ -155,7 +157,7 @@ public class TankBlock extends StorageBlockBase {
 		if (!level.isClientSide()) {
 			WorldHelper.getBlockEntity(level, pos, TankBlockEntity.class).flatMap(TankBlockEntity::getPrimary).filter(primary -> !primary.isPacked())
 					.ifPresent(
-							primary -> player.openMenu(
+							primary -> MenuHelper.openMenu(player, 
 									new SimpleMenuProvider((id, inventory, opener) -> new TankContainerMenu(id, opener, primary.getBlockPos()),
 											primary.getMenuDisplayName()),
 									buffer -> StorageContainerMenu.writeMenuData(buffer, player, primary.getBlockPos())));

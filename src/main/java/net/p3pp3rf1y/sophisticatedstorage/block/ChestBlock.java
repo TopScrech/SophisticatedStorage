@@ -1,5 +1,7 @@
 package net.p3pp3rf1y.sophisticatedstorage.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.p3pp3rf1y.sophisticatedcore.util.MenuHelper;
 import com.mojang.math.Axis;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -69,7 +71,7 @@ public class ChestBlock extends WoodStorageBlockBase implements SimpleWaterlogge
 	}
 
 	public ChestBlock(Config.Server.StorageConfig config, float explosionResistance, Properties properties) {
-		super(properties.mapColor(MapColor.WOOD).strength(2.5F, explosionResistance).sound(SoundType.WOOD), config::numberOfInventorySlots,
+		super(properties.mapColor(MapColor.WOOD).strength(2.5F, explosionResistance).sound(BlockSoundSets.WOOD), config::numberOfInventorySlots,
 				config::numberOfUpgradeSlots);
 		registerDefaultState(
 				stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false).setValue(TICKING, false).setValue(TYPE, ChestType.SINGLE));
@@ -251,7 +253,7 @@ public class ChestBlock extends WoodStorageBlockBase implements SimpleWaterlogge
 
 	@Override
 	public FluidState getFluidState(BlockState state) {
-		return Boolean.TRUE.equals(state.getValue(WATERLOGGED)) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+		return Boolean.TRUE.equals(state.getValue(WATERLOGGED)) ? Fluids.WATER.getSource() : super.getFluidState(state);
 	}
 
 	@Override
@@ -296,7 +298,7 @@ public class ChestBlock extends WoodStorageBlockBase implements SimpleWaterlogge
 
 			player.awardStat(Stats.CUSTOM.get(Stats.OPEN_CHEST));
 
-			player.openMenu(new SimpleMenuProvider((w, p, pl) -> new StorageContainerMenu(w, pl, mainChestPos), b.getMenuDisplayName()),
+			MenuHelper.openMenu(player, new SimpleMenuProvider((w, p, pl) -> new StorageContainerMenu(w, pl, mainChestPos), b.getMenuDisplayName()),
 					buffer -> StorageContainerMenu.writeMenuData(buffer, player, mainChestPos));
 
 			if (player.level() instanceof ServerLevel serverLevel) {

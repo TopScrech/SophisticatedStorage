@@ -105,7 +105,7 @@ public class GenericWoodStorageHelper {
 	}
 
 	private static CacheState getCacheState() {
-		int woodTypeCount = (int) WoodType.values().count();
+		int woodTypeCount = (int) WoodTypes.values().count();
 		boolean itemTagsAvailable = areItemTagsAvailable();
 		CacheState currentCacheState = cacheState;
 		if (currentCacheState != null && currentCacheState.matches(woodTypeCount, itemTagsAvailable)) {
@@ -113,7 +113,7 @@ public class GenericWoodStorageHelper {
 		}
 
 		synchronized (CACHE_LOCK) {
-			woodTypeCount = (int) WoodType.values().count();
+			woodTypeCount = (int) WoodTypes.values().count();
 			itemTagsAvailable = areItemTagsAvailable();
 			currentCacheState = cacheState;
 			if (currentCacheState != null && currentCacheState.matches(woodTypeCount, itemTagsAvailable)) {
@@ -125,7 +125,7 @@ public class GenericWoodStorageHelper {
 			Map<Item, WoodType> discoveredSlabItems = new HashMap<>();
 			WoodItemCandidates candidates = getBlockItemCandidates();
 
-			WoodType.values().filter(woodType -> !isCustomTexturedWood(woodType))
+			WoodTypes.values().filter(woodType -> !isCustomTexturedWood(woodType))
 					.forEach(woodType -> findGenericWoodInfo(woodType, candidates.planks(), candidates.slabs()).ifPresent(info -> {
 						discoveredWoods.put(woodType, info);
 						discoveredPlankItems.put(info.planks().asItem(), woodType);

@@ -1,5 +1,6 @@
 package net.p3pp3rf1y.sophisticatedstorage.item;
 
+import net.p3pp3rf1y.sophisticatedcore.util.ColorHelper;
 import com.mojang.serialization.Codec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -252,7 +253,7 @@ public class PaintbrushItem extends ItemBase {
 			if (hasBarrelMaterials(paintbrush) && context.getPlayer() != null && context.getPlayer().isCrouching()) {
 				if (!level.isClientSide()) {
 					paintSimpleMaterialHolder(context.getPlayer(), paintbrush, controllerBe, Vec3.atCenterOf(context.getClickedPos()), context.getClickedFace(),
-							level.getBlockState(context.getClickedPos()).getSoundType(level, context.getClickedPos(), context.getPlayer()).getPlaceSound());
+							level.getBlockState(context.getClickedPos()).getSounds(level, context.getClickedPos(), context.getPlayer()).placeSound().map(net.minecraft.core.Holder::value).orElse(null));
 				}
 			} else if (!level.isClientSide()) {
 				paintConnectedStorages(context.getPlayer(), level, paintbrush, controllerBe);
@@ -262,7 +263,7 @@ public class PaintbrushItem extends ItemBase {
 			if (!level.isClientSide()) {
 				paintSimpleMaterialHolder(context.getPlayer(), paintbrush, simpleMaterialHolder, Vec3.atCenterOf(context.getClickedPos()),
 						context.getClickedFace(),
-						level.getBlockState(context.getClickedPos()).getSoundType(level, context.getClickedPos(), context.getPlayer()).getPlaceSound());
+						level.getBlockState(context.getClickedPos()).getSounds(level, context.getClickedPos(), context.getPlayer()).placeSound().map(net.minecraft.core.Holder::value).orElse(null));
 			}
 			return InteractionResult.SUCCESS;
 		} else if (be instanceof StorageBlockEntity storageBe) {
@@ -313,7 +314,7 @@ public class PaintbrushItem extends ItemBase {
 		BlockState state = storageBe.getBlockState();
 		Direction effectOffsetDirection = state.getBlock() instanceof StorageBlockBase storageBlock ? storageBlock.getFacing(state) : Direction.UP;
 		if (paint(player, paintbrush, soundVolume, materialHolder, tintable, Vec3.atCenterOf(storageBe.getBlockPos()), effectOffsetDirection,
-				state.getSoundType(player.level(), storageBe.getBlockPos(), null).getPlaceSound())) {
+				state.getSounds(player.level(), storageBe.getBlockPos(), null).placeSound().map(net.minecraft.core.Holder::value).orElse(null))) {
 			renderUpdateBe.setUpdateBlockRender();
 			WorldHelper.notifyBlockUpdate(renderUpdateBe);
 		}

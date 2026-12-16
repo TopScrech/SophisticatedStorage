@@ -1,5 +1,6 @@
 package net.p3pp3rf1y.sophisticatedstorage.client.render;
 
+import net.p3pp3rf1y.sophisticatedcore.util.ColorHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -59,10 +60,10 @@ public class ControllerRenderer implements BlockEntityRenderer<ControllerBlockEn
 
 			poseStack.scale(scale, -scale, (float) zScale);
 			submitNodeCollector.submitText(poseStack, 0, 0, Component.literal("Order: " + storageOrder).getVisualOrderText(), false, Font.DisplayMode.NORMAL,
-					15728880, DyeColor.WHITE.getTextColor(), 0, 0);
+					15728880, ColorHelper.getTextColor(DyeColor.WHITE), 0, 0);
 			poseStack.translate(0, 10, 0);
 			submitNodeCollector.submitText(poseStack, 0, 0, Component.literal("Slots: " + storageSlots.get(storageOrder - 1)).getVisualOrderText(), false,
-					Font.DisplayMode.NORMAL, 15728880, DyeColor.WHITE.getTextColor(), 0, 0);
+					Font.DisplayMode.NORMAL, 15728880, ColorHelper.getTextColor(DyeColor.WHITE), 0, 0);
 			poseStack.popPose();
 
 			storageOrder++;
@@ -72,8 +73,8 @@ public class ControllerRenderer implements BlockEntityRenderer<ControllerBlockEn
 	private void submitLinkedBlocks(SubmitNodeCollector submitNodeCollector, PoseStack poseStack, BlockPos controllerPos,
 			List<VoxelOutliner.Edge> linkedBlockEdges, List<ControllerRenderState.LinkedBlockInfo> linkedBlocks) {
 		linkedBlocks.forEach(linkedBlockInfo -> submitLineBetweenBlocks(submitNodeCollector, controllerPos, linkedBlockInfo.pos, linkedBlockInfo.center,
-				poseStack, DyeColor.LIME.getTextColor()));
-		BlockHighlightRenderHelper.submitThickEdges(submitNodeCollector, poseStack, DyeColor.LIME.getTextColor(), linkedBlockEdges, controllerPos);
+				poseStack, ColorHelper.getTextColor(DyeColor.LIME)));
+		BlockHighlightRenderHelper.submitThickEdges(submitNodeCollector, poseStack, ColorHelper.getTextColor(DyeColor.LIME), linkedBlockEdges, controllerPos);
 	}
 
 	private void submitStorageBlocksOutline(SubmitNodeCollector submitNodeCollector, PoseStack poseStack, List<VoxelOutliner.Edge> storageBlockEdges,

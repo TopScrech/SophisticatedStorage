@@ -1,5 +1,6 @@
 package net.p3pp3rf1y.sophisticatedstorage.data;
 
+import net.p3pp3rf1y.sophisticatedcore.util.ColorHelper;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.Holder;
@@ -1007,8 +1008,8 @@ public class StorageRecipeProvider extends RecipeProvider {
 	}
 
 	private static ItemStackTemplate tintedShulkerBoxTemplate(DyeColor color) {
-		DataComponentPatch patch = DataComponentPatch.builder().set(ModCoreDataComponents.MAIN_COLOR.get(), color.getTextureDiffuseColor())
-				.set(ModCoreDataComponents.ACCENT_COLOR.get(), color.getTextureDiffuseColor()).build();
+		DataComponentPatch patch = DataComponentPatch.builder().set(ModCoreDataComponents.MAIN_COLOR.get(), ColorHelper.getTextureDiffuseColor(color))
+				.set(ModCoreDataComponents.ACCENT_COLOR.get(), ColorHelper.getTextureDiffuseColor(color)).build();
 		return new ItemStackTemplate(ModBlocks.SHULKER_BOX_ITEM.get(), patch);
 	}
 

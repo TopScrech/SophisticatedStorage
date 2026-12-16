@@ -53,7 +53,7 @@ public final class MovingTankContents {
 		FluidStack fluid = original.getTankFluidHandler().getFluidInTank(0);
 		int retainedAmount = Math.min(fluid.getAmount(), original.getCapacity());
 		int amount = 0;
-		boolean gaseous = !fluid.isEmpty() && fluid.getFluidType().isLighterThanAir();
+		boolean gaseous = !fluid.isEmpty() && false /* 26.4: fluids have no density anymore */;
 		for (int segment = firstSegment; segment < firstSegment + height; segment++) {
 			amount += TankFluidPartition.split(originalHeight, segment, original.getCapacity(), retainedAmount, gaseous).dropped();
 		}

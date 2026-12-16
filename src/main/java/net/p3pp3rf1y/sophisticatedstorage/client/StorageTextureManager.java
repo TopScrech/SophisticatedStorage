@@ -1,5 +1,6 @@
 package net.p3pp3rf1y.sophisticatedstorage.client;
 
+import net.p3pp3rf1y.sophisticatedstorage.util.WoodTypes;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.minecraft.client.renderer.Sheets;
@@ -52,7 +53,7 @@ public class StorageTextureManager extends SimpleJsonResourceReloadListener<Json
 			String type = definition.getType();
 			String filePath = fileName.getPath();
 			if (type.equals("chest") && filePath.endsWith(CHEST_SUFFIX)) {
-				WoodType.values().filter(wt -> wt.name().equals(filePath.substring(0, filePath.lastIndexOf(CHEST_SUFFIX)))).findFirst().ifPresent(wt -> {
+				WoodTypes.values().filter(wt -> wt.name().equals(filePath.substring(0, filePath.lastIndexOf(CHEST_SUFFIX)))).findFirst().ifPresent(wt -> {
 					Map<ChestType, Map<ChestMaterial, SpriteId>> chestMaterials = new EnumMap<>(ChestType.class);
 					definition.getTextures()
 							.forEach((chestTypeName, textures) -> textures.forEach((textureName, rl) -> ChestMaterial.fromString(textureName)

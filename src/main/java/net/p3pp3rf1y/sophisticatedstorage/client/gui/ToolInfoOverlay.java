@@ -1,5 +1,6 @@
 package net.p3pp3rf1y.sophisticatedstorage.client.gui;
 
+import net.p3pp3rf1y.sophisticatedcore.util.ColorHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.player.LocalPlayer;
@@ -13,7 +14,7 @@ import net.p3pp3rf1y.sophisticatedstorage.item.StorageToolItem;
 
 public class ToolInfoOverlay {
 
-	public static final GuiLayer HUD_TOOL_INFO = (guiGraphics, deltaTracker) -> {
+	public static final GuiLayer HUD_TOOL_INFO = guiGraphics -> {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
 		if (player == null || !mc.options.getCameraType().isFirstPerson() || mc.gameMode.getPlayerMode() == GameType.SPECTATOR) {
@@ -25,7 +26,7 @@ public class ToolInfoOverlay {
 			int i = font.width(overlayMessage);
 			int x = (guiGraphics.guiWidth() - i) / 2;
 			int y = guiGraphics.guiHeight() - 75;
-			guiGraphics.text(font, overlayMessage, x + 1, y, DyeColor.WHITE.getTextColor(), false);
+			guiGraphics.text(font, overlayMessage, x + 1, y, ColorHelper.getTextColor(DyeColor.WHITE), false);
 		});
 	};
 }

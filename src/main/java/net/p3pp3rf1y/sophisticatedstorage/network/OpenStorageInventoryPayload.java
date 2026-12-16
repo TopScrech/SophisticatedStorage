@@ -1,5 +1,6 @@
 package net.p3pp3rf1y.sophisticatedstorage.network;
 
+import net.p3pp3rf1y.sophisticatedcore.util.MenuHelper;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -34,7 +35,7 @@ public record OpenStorageInventoryPayload(BlockPos pos) implements CustomPacketP
 		}
 		settingsContainerMenu.transferOpenersToStorageMenu();
 
-		player.openMenu(new SophisticatedMenuProvider((w, p, pl) -> instantiateContainerMenu(w, pl, payload.pos, true), WorldHelper
+		MenuHelper.openMenu(player, new SophisticatedMenuProvider((w, p, pl) -> instantiateContainerMenu(w, pl, payload.pos, true), WorldHelper
 				.getBlockEntity(player.level(), payload.pos, StorageBlockEntity.class).map(StorageBlockEntity::getMenuDisplayName).orElse(Component.empty()),
 				false), buffer -> StorageContainerMenu.writeMenuData(buffer, player, payload.pos));
 	}
