@@ -11,7 +11,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 import net.p3pp3rf1y.sophisticatedcore.util.InventoryHelper;
 import net.p3pp3rf1y.sophisticatedstorage.block.ISimpleMaterialHolder;
 import net.p3pp3rf1y.sophisticatedstorage.block.StorageBlockBase;
@@ -44,7 +44,7 @@ public class PaintbrushOverlay {
 		return ITEM_REQUIREMENTS_CACHE;
 	}
 
-	public static final GuiLayer HUD_PAINTBRUSH_INFO = guiGraphics -> {
+	public static final HudLayer HUD_PAINTBRUSH_INFO = guiGraphics -> {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.gui.screen() != null) {
 			if (!mc.gui.screen().isPauseScreen()) {

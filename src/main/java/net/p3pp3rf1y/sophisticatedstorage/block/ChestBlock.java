@@ -606,7 +606,7 @@ public class ChestBlock extends WoodStorageBlockBase implements SimpleWaterlogge
 	}
 
 	@Override
-	public void onNeighborChange(BlockState state, LevelReader level, BlockPos pos, BlockPos neighbor) {
+	protected void onNeighborChange(BlockState state, LevelReader level, BlockPos pos, BlockPos neighbor) {
 		if (state.getValue(TYPE) != ChestType.SINGLE && pos.relative(getConnectedDirection(state)).equals(neighbor)) {
 			return;
 		}

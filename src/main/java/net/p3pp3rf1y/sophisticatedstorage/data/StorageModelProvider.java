@@ -47,7 +47,7 @@ public class StorageModelProvider extends SophisticatedModelProvider {
 			.select(VerticalFacing.UP, NOP);
 
 	public StorageModelProvider(PackOutput output) {
-		super(output, SophisticatedStorage.MOD_ID);
+		super(output);
 	}
 
 	@Override
